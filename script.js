@@ -1,6 +1,6 @@
 const CLE_CALENDRIER = "ClefcalendrierLau2026";
 
-const DELAI_ACTUALISATION = 1 * 10 * 1000;
+const DELAI_ACTUALISATION = 5 * 60 * 1000;
 let derniereActualisation = Date.now();
 
 
