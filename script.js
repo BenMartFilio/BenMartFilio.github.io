@@ -31,6 +31,43 @@ window.addEventListener("pageshow", () => {
 
 
 
+
+
+const imagesPrechargees = {};
+function prechargerImages() {
+    document.querySelectorAll(".case").forEach(bouton => {
+        const url = bouton.dataset.image;
+
+        if (url) {
+            const image = new Image();
+            image.src = url;
+            imagesPrechargees[url] = image;
+        }
+    });
+
+}
+
+
+const sonOuverture = new Audio("sounds/opening.mp3");
+const sonImpossible = new Audio("sounds/cant.mp3");
+sonOuverture.volume = 0.5;
+sonImpossible.volume = 0.8;
+sonOuverture.preload = "auto";
+sonImpossible.preload = "auto";
+
+function jouerSonOuverture() {
+    sonOuverture.currentTime = 0;
+    sonOuverture.play().catch(() => {});
+}
+
+function jouerSonCantOpen() {
+    sonImpossible.currentTime = 0;
+    sonImpossible.play().catch(() => {});
+}
+
+
+
+
 function obtenirDateActuelle() {
     const maintenant = new Date();
 
@@ -93,8 +130,14 @@ function afficherImage(imageURL, description) {
     const modal = document.getElementById("image-modal");
     const image = document.getElementById("image-grand-format");
     const texte = document.getElementById("description-image");
+    const imagePrechargee = imagesPrechargees[imageURL];
 
-    image.src = imageURL;
+    if (imagePrechargee && imagePrechargee.complete) {
+        image.src = imagePrechargee.src;
+    } else {
+        image.src = imageURL;
+    }
+
     texte.textContent = description;
     image.classList.remove("image-animee");
     texte.classList.remove("texte-anime");
@@ -138,17 +181,7 @@ function fermerImage(event) {
     }
 }
 
-function jouerSonOuverture() {
-    const son = new Audio("sounds/opening.mp3");
-    son.volume = 0.5;
-    son.play();
-}
 
-function jouerSonCantOpen() {
-    const son = new Audio("sounds/cant.mp3");
-    son.volume = 0.8;
-    son.play();
-}
 
 
 
@@ -196,6 +229,7 @@ function reinitialiserCalendrier() {
 
 
 document.addEventListener("DOMContentLoaded", () => {
+    prechargerImages();
     restaurerCases();
     actualiserCasesDisponibles();
 });
