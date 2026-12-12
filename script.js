@@ -1,5 +1,36 @@
 const CLE_CALENDRIER = "ClefcalendrierLau2026";
 
+const DELAI_ACTUALISATION = 1 * 10 * 1000;
+let derniereActualisation = Date.now();
+
+
+
+function verifierActualisation() {
+
+    const maintenant = Date.now();
+    if (
+        document.visibilityState === "visible" &&
+        maintenant - derniereActualisation >= DELAI_ACTUALISATION
+    ) {
+        window.location.reload();
+    }
+}
+
+setInterval(verifierActualisation, DELAI_ACTUALISATION);
+
+document.addEventListener("visibilitychange", () => {
+
+    if (document.visibilityState === "visible") {
+        verifierActualisation();
+    }
+});
+
+window.addEventListener("pageshow", () => {
+    verifierActualisation();
+});
+
+
+
 function obtenirDateActuelle() {
     const maintenant = new Date();
 
