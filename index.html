@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calendrier Lau</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&family=Mountains+of+Christmas:wght@400;700&family=Pompiere&display=swap" rel="stylesheet">
+</head>
+
+<div id="image-modal" class="modal" onclick="fermerImage(event)">
+    <span class="fermer" onclick="fermerImage(event)">×</span>
+    <div class="modal-contenu" onclick="event.stopPropagation()">
+      <img id="image-grand-format" src="" alt="Cadeau du jour">
+      <p id="description-image"></p>
+    </div>
+</div>
+<body>
+  <header>
+    <div class="center">
+      <h1>Calendrier de l'avent de Lau</h1>
+    </div>
+  </header>
+  <main>
+    <div class="mainText">
+      <p>En ce mois de décembre, plein d'Ilya sont à découvrir ! Venez chaque jour y ouvrir une nouvelle case !</p>
+    </div>
+    
+<div class="calendrier">    
+<button class="case"
+    data-date="2026-12-01"
+    data-image="images/ilya1.jpg"
+    onclick="verifierDate('2026-12-01', 'images/ilya1.jpg', this, 'Ceci est la première case et le premier Ilya ! \n  Il est beau ?')">
+    <span class="numero">1</span>
+    <img class="cadeau" src="" alt="">
+</button>
+
+<button class="case"
+    data-date="2026-12-02"
+    data-image="images/ilya2.jpg"
+    onclick="verifierDate('2026-12-02', 'images/ilya2.jpg', this, `Qui avait dit qu'il n'y aurait que des Ilya ? \n Ah peut-être moi en effet... \n N'empêche que c'était galère de transformer red en vert ;-;`)">
+    <span class="numero">2</span>
+    <img class="cadeau" src="" alt="">
+</button>
+
+<button class="case"
+    data-date="2026-12-03"
+    data-image="images/ilya3.jpg"
+    onclick="verifierDate('2026-12-03', 'images/ilya3.jpg', this, `L'important c'est toujours les amis que l'on se fait en chemin ! \n Photo 100% non-modifiée.`)">
+    <span class="numero">3</span>
+    <img class="cadeau" src="" alt="">
+</button>
+
+<button class="case"
+    data-date="2026-12-04"
+    data-image="images/ilya4.jpg"
+    onclick="verifierDate('2026-12-04', 'images/ilya4.jpg', this, `Il doit faire froid.`)">
+    <span class="numero">4</span>
+    <img class="cadeau" src="" alt="">
+</button>
+
+<button class="case"
+    data-date="2026-12-05"
+    data-image="images/ilya5.jpg"
+    onclick="verifierDate('2026-12-05', 'images/ilya5.jpg', this, `Il aime bien abuser du chocolat chaud !`)">
+    <span class="numero">5</span>
+    <img class="cadeau" src="" alt="">
+</button>
+
+<button class="case"
+    data-date="2026-12-06"
+    data-image="images/ilya6.jpg"
+    onclick="verifierDate('2026-12-06', 'images/ilya6.jpg', this, `Pour rester dans l'esprit de Noël, nous avons censuré certaines informations. \n Merci de votre compréhension.`)">
+    <span class="numero">6</span>
+    <img class="cadeau" src="" alt="">
+</button>
+
+<button class="case"
+    data-date="2026-12-07"
+    data-image="images/ilya7.jpg"
+    onclick="verifierDate('2026-12-07', 'images/ilya7.jpg', this, `Être au piquet mais assis, c'est être au piquassis !`)">
+    <span class="numero">7</span>
+    <img class="cadeau" src="" alt="">
+</button>
+
+<button class="case"
+    data-date="2026-12-08"
+    data-image="images/ilya8.jpg"
+    onclick="verifierDate('2026-12-08', 'images/ilya8.jpg', this, `Un film acclamée par la critique ! \n C'est l'histoire d'un jeune Père Noël immigré, qui se fait tirer dessus par le Père Fouettard. \n Une fin tragique.`)">
+    <span class="numero">8</span>
+    <img class="cadeau" src="" alt="">
+</button>
+
+<button class="case"
+    data-date="2026-12-09"
+    data-image="images/ilya9.jpg"
+    onclick="verifierDate('2026-12-09', 'images/ilya9.jpg', this, `Une joyeuse bande de lutins dans le bar du Père Noël ! \n Gare à ne pas lui boire son lait !`)">
+    <span class="numero">9</span>
+    <img class="cadeau" src="" alt="">
+</button>
+
+<button class="case"
+    data-date="2026-12-10"
+    data-image="images/ilya10.jpg"
+    onclick="verifierDate('2026-12-10', 'images/ilya10.jpg', this, `La locatione est aussi disponible pour 10 584 263€ par mois. \n Sans remboursement. \n Préavis minimum de 463 ans.`)">
+    <span class="numero">10</span>
+    <img class="cadeau" src="" alt="">
+</button>
+
+<button class="case"
+    data-date="2026-12-11"
+    data-image="images/ilya11.jpg"
+    onclick="verifierDate('2026-12-11', 'images/ilya11.jpg', this, `Ils étaient faits l'un pour l'autre... \n \n Tu es triste ? \n Arrête.`)">
+    <span class="numero">11</span>
+    <img class="cadeau" src="" alt="">
+</button>
+
+<button class="case"
+    data-date="2026-12-12"
+    data-image="images/ilya12.jpg"
+    onclick="verifierDate('2026-12-12', 'images/ilya12.jpg', this, `Ne sont-ils pas adorables tous les deux ? \n Tu les as bien élevés !`)">
+    <span class="numero">12</span>
+    <img class="cadeau" src="" alt="">
+</button>
+
+<button class="case"
+    data-date="2026-12-13"
+    data-image="images/ilya13.jpg"
+    onclick="verifierDate('2026-12-13', 'images/ilya13.jpg', this, `Raymond va encore nous faire croire qu'il na pas volé le Père Noël...`)">
+    <span class="numero">13</span>
+    <img class="cadeau" src="" alt="">
+</button>
+
+<button class="case"
+    data-date="2026-12-14"
+    data-image="images/ilya14.jpg"
+    onclick="verifierDate('2026-12-14', 'images/ilya14.jpg', this, ``)">
+    <span class="numero">14</span>
+    <img class="cadeau" src="" alt="">
+</button>
+
+<button class="case"
+    data-date="2026-12-15"
+    data-image="images/ilya15.jpg"
+    onclick="verifierDate('2026-12-15', 'images/ilya15.jpg', this)">
+    <span class="numero">15</span>
+    <img class="cadeau" src="" alt="">
+</button>
+
+<button class="case"
+    data-date="2026-12-16"
+    data-image="images/ilya16.jpg"
+    onclick="verifierDate('2026-12-16', 'images/ilya16.jpg', this)">
+    <span class="numero">16</span>
+    <img class="cadeau" src="" alt="">
+</button>
+
+<button class="case"
+    data-date="2026-12-17"
+    data-image="images/ilya17.jpg"
+    onclick="verifierDate('2026-12-17', 'images/ilya17.jpg', this)">
+    <span class="numero">17</span>
+    <img class="cadeau" src="" alt="">
+</button>
+
+<button class="case"
+    data-date="2026-12-18"
+    data-image="images/ilya18.jpg"
+    onclick="verifierDate('2026-12-18', 'images/ilya18.jpg', this)">
+    <span class="numero">18</span>
+    <img class="cadeau" src="" alt="">
+</button>
+
+<button class="case"
+    data-date="2026-12-19"
+    data-image="images/ilya19.jpg"
+    onclick="verifierDate('2026-12-19', 'images/ilya19.jpg', this)">
+    <span class="numero">19</span>
+    <img class="cadeau" src="" alt="">
+</button>
+
+<button class="case"
+    data-date="2026-12-20"
+    data-image="images/ilya20.jpg"
+    onclick="verifierDate('2026-12-20', 'images/ilya20.jpg', this)">
+    <span class="numero">20</span>
+    <img class="cadeau" src="" alt="">
+</button>
+
+<button class="case"
+    data-date="2026-12-21"
+    data-image="images/ilya21.jpg"
+    onclick="verifierDate('2026-12-21', 'images/ilya21.jpg', this)">
+    <span class="numero">21</span>
+    <img class="cadeau" src="" alt="">
+</button>
+
+<button class="case"
+    data-date="2026-12-22"
+    data-image="images/ilya22.jpg"
+    onclick="verifierDate('2026-12-22', 'images/ilya22.jpg', this)">
+    <span class="numero">22</span>
+    <img class="cadeau" src="" alt="">
+</button>
+
+<button class="case"
+    data-date="2026-12-23"
+    data-image="images/ilya23.jpg"
+    onclick="verifierDate('2026-12-23', 'images/ilya23.jpg', this)">
+    <span class="numero">23</span>
+    <img class="cadeau" src="" alt="">
+</button>
+
+<button class="case"
+    data-date="2026-12-24"
+    data-image="images/ilya24.jpg"
+    onclick="verifierDate('2026-12-24', 'images/ilya24.jpg', this)">
+    <span class="numero">24</span>
+    <img class="cadeau" src="" alt="">
+</button>
+
+<button class="case"
+    data-date="2026-12-25"
+    data-image="images/ilya25.jpg"
+    onclick="verifierDate('2026-12-25', 'images/ilya25.jpg', this)">
+    <span class="numero">25</span>
+    <img class="cadeau" src="" alt="">
+</button>
+</div>
+    
+    <button onclick="reinitialiserCalendrier()">
+    Réinitialiser le calendrier
+    </button>
+
+  </main>
+</body>
+</html>
