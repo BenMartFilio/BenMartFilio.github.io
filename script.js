@@ -51,7 +51,7 @@ function prechargerImages() {
 const sonOuverture = new Audio("sounds/opening.mp3");
 const sonImpossible = new Audio("sounds/cant.mp3");
 sonOuverture.volume = 0.5;
-sonImpossible.volume = 0.8;
+sonImpossible.volume = 1;
 sonOuverture.preload = "auto";
 sonImpossible.preload = "auto";
 
