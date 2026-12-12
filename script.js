@@ -26,18 +26,21 @@ function verifierDate(dateAutorisee, imageURL, bouton, description) {
     const dateActuelle = obtenirDateActuelle();
 
     if (dateActuelle >= dateAutorisee) {
-
+        const cases = obtenirCasesOuvertes();
+        const premiereOuverture = !cases.includes(dateAutorisee);
+        if (premiereOuverture) {
+            jouerSonOuverture();
+        }
+        
         bouton.dataset.image = imageURL;
         bouton.dataset.description = description;
 
         sauvegarderOuverture(dateAutorisee);
-
         revelerCase(bouton);
-
         afficherImage(imageURL, description);
 
     } else {
-        alert("Ce n'est pas le bon jour !");
+        jouerSonCantOpen();
     }
 }
 
@@ -53,6 +56,7 @@ function revelerCase(bouton) {
     image.src = bouton.dataset.image;
 }
 
+
 function afficherImage(imageURL, description) {
 
     const modal = document.getElementById("image-modal");
@@ -61,9 +65,16 @@ function afficherImage(imageURL, description) {
 
     image.src = imageURL;
     texte.textContent = description;
-
+    image.classList.remove("image-animee");
+    texte.classList.remove("texte-anime");
+    void image.offsetWidth;
+    void texte.offsetWidth;
     modal.style.display = "flex";
+
+    image.classList.add("image-animee");
+    texte.classList.add("texte-anime");
 }
+
 
 
 
@@ -94,6 +105,18 @@ function fermerImage(event) {
     ) {
         modal.style.display = "none";
     }
+}
+
+function jouerSonOuverture() {
+    const son = new Audio("sounds/opening.mp3");
+    son.volume = 0.5;
+    son.play();
+}
+
+function jouerSonCantOpen() {
+    const son = new Audio("sounds/cant.mp3");
+    son.volume = 0.8;
+    son.play();
 }
 
 
